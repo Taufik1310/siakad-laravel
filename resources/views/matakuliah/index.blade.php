@@ -15,7 +15,7 @@
 
             <div class="bg-white rounded-xl shadow-md overflow-hidden">
                 <div class="p-6 border-b border-gray-200 mt-6 flex flex-col sm:flex-row justify-between gap-4">
-                    <div class="w-full sm:w-8/12">
+                    <div class="w-full sm:w-6/12">
                         <form method="GET" action="{{ route('matakuliah.index') }}" class="relative flex-grow">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -25,10 +25,23 @@
                             <input type="text" name="search" value="{{ request('search') }}" class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg w-full " placeholder="Cari Mata Kuliah...">
                         </form>
                     </div>
-                    <a href="{{ route('matakuliah.create') }}"
-                        class="bg-blue-600 text-white px-4 py-2 rounded inline-block">
-                        + Tambah Mata Kuliah
-                    </a>
+                    <div class="flex gap-2">
+                        <a href="{{ route('matakuliah.print') }}"
+                            target="_blank"
+                            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+                            Export PDF
+                        </a>
+
+                        <a href="{{ route('matakuliah.export-excel') }}"
+                            class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg">
+                            Export Excel
+                        </a>
+
+                        <a href="{{ route('matakuliah.create') }}"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                            + Tambah Mata Kuliah
+                        </a>
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto">

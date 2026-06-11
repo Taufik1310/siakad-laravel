@@ -27,9 +27,17 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/jurusan/print', [JurusanController::class, 'print'])->name('jurusan.print');
+    Route::get('/jurusan/export-csv', [JurusanController::class, 'exportCsv'])->name('jurusan.export-csv');
+    Route::get('/jurusan/export-excel', [JurusanController::class, 'exportExcel'])->name('jurusan.export-excel');
     Route::resource('jurusan', JurusanController::class);
-    Route::resource('mahasiswa', MahasiswaController::class);
+
+    Route::get('/matakuliah/print', [MatakuliahController::class, 'print'])->name('matakuliah.print');
+    Route::get('/matakuliah/export-csv', [MatakuliahController::class, 'exportCsv'])->name('matakuliah.export-csv');
+    Route::get('/matakuliah/export-excel', [MatakuliahController::class, 'exportExcel'])->name('matakuliah.export-excel');
     Route::resource('matakuliah', MatakuliahController::class);
+
+    Route::resource('mahasiswa', MahasiswaController::class);
 });
 
 

@@ -65,4 +65,61 @@ class MatakuliahController extends Controller
         $matakuliah->delete();
         return back()->with('success', 'Data berhasil dihapus');
     }
+
+    public function exportCsv()
+    {
+        $fileName = 'matakuliah.csv';
+
+        $headers = [
+            'Content-Type'        => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"$fileName\"",
+        ];
+
+        $callback = function () {
+            $file = fopen('php://output', 'w');
+
+            // Tambahkan BOM UTF-8 agar Excel membaca karakter dengan benar
+            fprintf($file, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+            // Header kolom
+            fputcsv($file, [
+                'Nama Matakuliah',
+                'SKS',
+                'Nama Jurusan'
+            ], ';');
+
+            $mataKuliah = MataKuliah::with('jurusan')->get();
+
+            foreach ($mataKuliah as $item) {
+                fputcsv($file, [
+                    $item->nama_matakuliah,
+                    $item->sks,
+                    $item->jurusan->nama_jurusan
+                ], ';');
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    // PRINT PDF
+    public function print()
+    {
+        $mataKuliah = MataKuliah::with('jurusan')->get();
+
+        return view('matakuliah.print', compact('mataKuliah'));
+    }
+
+    // EXPORT EXCEL
+    public function exportExcel()
+    {
+        $mataKuliah = MataKuliah::with('jurusan')->get();
+
+        return response()
+            ->view('matakuliah.excel', compact('mataKuliah'))
+            ->header('Content-Type', 'application/vnd.ms-excel')
+            ->header('Content-Disposition', 'attachment; filename="matakuliah.xls"');
+    }
 }
